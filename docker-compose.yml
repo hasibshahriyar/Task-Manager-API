@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: task_manager_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpassword
+      POSTGRES_DB: taskmanager
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - task_network
+  # Task Manager API (optional - for production)
+  # api:
+  #   build: .
+  #   container_name: task_manager_api
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - postgres
+  #   environment:
+  #     DATABASE_URL: postgresql://taskuser:taskpassword@postgres:5432/taskmanager
+  #     JWT_SECRET: your-super-secret-jwt-key
+  #     PORT: 3000
+  #   ports:
+  #     - "3000:3000"
+  #   networks:
+  #     - task_network
+
+volumes:
+  postgres_data:
+
+
+networks:
+  task_network:
+    driver: bridge
